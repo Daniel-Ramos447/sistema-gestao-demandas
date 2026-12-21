@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestão de Demandas</title>
+
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Menu lateral -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">GD</div>
+
+                <div>
+                    <h2>Gestão de Demandas</h2>
+                    <span>Ambiente institucional</span>
+                </div>
+            </div>
+
+            <nav class="navigation">
+
+                <span class="nav-title">MENU PRINCIPAL</span>
+
+                <button class="nav-link active" data-view="dashboard">
+                    <span class="nav-icon">⌂</span>
+                    Painel
+                </button>
+
+                <button class="nav-link" data-view="demands">
+                    <span class="nav-icon">▤</span>
+                    Demandas
+                </button>
+
+                <button class="nav-link" data-view="reports">
+                    <span class="nav-icon">▥</span>
+                    Relatórios
+                </button>
+
+            </nav>
+
+        </aside>
+
+        <!-- Conteúdo principal -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <span class="page-label">UNIVERSIDADE</span>
+                    <h1 id="page-title">Painel</h1>
+                </div>
+
+                <button class="primary-button" id="open-demand-modal">
+                    + Nova demanda
+                </button>
+
+            </header>
+
+            <!-- Painel -->
+            <section class="view active" id="view-dashboard">
+
+                <div class="welcome-section">
+                    <div>
+                        <h2>Visão geral</h2>
+                        <p>Acompanhe as solicitações cadastradas no sistema.</p>
+                    </div>
+                </div>
+
+                <!-- Indicadores -->
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <span>Total de demandas</span>
+                        <strong id="stat-total">0</strong>
+                        <small>Solicitações cadastradas</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Demandas abertas</span>
+                        <strong id="stat-open">0</strong>
+                        <small>Aguardando análise</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Em andamento</span>
+                        <strong id="stat-progress">0</strong>
+                        <small>Em atendimento</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Concluídas</span>
+                        <strong id="stat-completed">0</strong>
+                        <small>Solicitações finalizadas</small>
+                    </article>
+
+                </div>
+
+                <!-- Demandas recentes -->
+                <section class="content-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Demandas recentes</h2>
+                            <p>Últimas solicitações registradas.</p>
+                        </div>
+
+                        <button class="text-button" data-go-to="demands">
+                            Ver todas
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Descrição</th>
+                                    <th>Categoria</th>
+                                    <th>Urgência</th>
+                                    <th>Situação</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recent-demands-body">
+                                <tr>
+                                    <td colspan="5" class="empty-state">
+                                        Nenhuma demanda cadastrada.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+            <!-- Lista de demandas -->
+            <section class="view" id="view-demands" hidden>
+
+                <div class="section-heading page-section-heading">
+                    <div>
+                        <h2>Gerenciamento de demandas</h2>
+                        <p>Consulte e acompanhe todas as solicitações.</p>
+                    </div>
+                </div>
+
+                <section class="content-card">
+
+                    <div class="filters">
+
+                        <input
+                            type="search"
+                            id="search-demand"
+                            placeholder="Pesquisar demanda..."
+                        >
+
+                        <select id="filter-category">
+                            <option value="">Todas as categorias</option>
+                            <option value="Infraestrutura">Infraestrutura</option>
+                            <option value="Tecnologia da informação">Tecnologia da informação</option>
+                            <option value="Materiais">Materiais</option>
+                            <option value="Pessoal">Pessoal</option>
+                            <option value="Organização de salas e horários">
+                                Organização de salas e horários
+                            </option>
+                        </select>
+
+                        <select id="filter-status">
+                            <option value="">Todas as situações</option>
+                            <option value="Aberta">Aberta</option>
+                            <option value="Em análise">Em análise</option>
+                            <option value="Em andamento">Em andamento</option>
+                            <option value="Concluída">Concluída</option>
+                            <option value="Recusada">Recusada</option>
+                        </select>
+
+                    </div>
+
+                    <div class="table-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Descrição</th>
+                                    <th>Categoria</th>
+                                    <th>Local</th>
+                                    <th>Setor responsável</th>
+                                    <th>Urgência</th>
+                                    <th>Situação</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="all-demands-body">
+                                <tr>
+                                    <td colspan="8" class="empty-state">
+                                        Nenhuma demanda cadastrada.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+            <!-- Relatórios -->
+            <section class="view" id="view-reports" hidden>
+
+                <div class="welcome-section">
+                    <div>
+                        <h2>Relatórios</h2>
+                        <p>Consulte a quantidade de demandas por categoria e situação.</p>
+                    </div>
+                </div>
+
+                <div class="reports-grid">
+
+                    <section class="content-card">
+                        <h2>Demandas por categoria</h2>
+
+                        <div id="report-categories" class="report-list">
+                            <p class="empty-state">
+                                Nenhuma informação disponível.
+                            </p>
+                        </div>
+                    </section>
+
+                    <section class="content-card">
+                        <h2>Demandas por situação</h2>
+
+                        <div id="report-status" class="report-list">
+                            <p class="empty-state">
+                                Nenhuma informação disponível.
+                            </p>
+                        </div>
+                    </section>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Modal de cadastro de demanda -->
+    <div class="modal-overlay" id="demand-modal" hidden>
+
+        <div class="modal-card">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Nova demanda</h2>
+                    <p>Preencha as informações da solicitação.</p>
+                </div>
+
+                <button type="button" class="close-modal" id="close-demand-modal">
+                    &times;
+                </button>
+            </div>
+
+            <form id="demand-form">
+
+                <div class="form-group">
+                    <label for="category">Categoria</label>
+
+                    <select id="category" name="categoria" required>
+                        <option value="">Selecione uma categoria</option>
+                        <option value="Infraestrutura">Infraestrutura</option>
+                        <option value="Tecnologia da informação">Tecnologia da informação</option>
+                        <option value="Materiais">Materiais</option>
+                        <option value="Pessoal">Pessoal</option>
+                        <option value="Organização de salas e horários">
+                            Organização de salas e horários
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Local</label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        name="local"
+                        placeholder="Ex.: Laboratório de informática 1"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Descrição da demanda</label>
+
+                    <textarea
+                        id="description"
+                        name="descricao"
+                        rows="4"
+                        placeholder="Descreva a solicitação..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="responsible-sector">Setor responsável</label>
+
+                    <select id="responsible-sector" name="setorResponsavel" required>
+                        <option value="">Selecione o setor responsável</option>
+                        <option value="Manutenção">Manutenção</option>
+                        <option value="Tecnologia da Informação">Tecnologia da Informação</option>
+                        <option value="Secretaria">Secretaria</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="urgency">Urgência</label>
+
+                    <select id="urgency" name="urgencia" required>
+                        <option value="">Selecione a urgência</option>
+                        <option value="Baixa">Baixa</option>
+                        <option value="Média">Média</option>
+                        <option value="Alta">Alta</option>
+                    </select>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="secondary-button" id="cancel-demand">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="primary-button">
+                        Cadastrar demanda
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Modal de atualização de situação -->
+    <div class="modal-overlay" id="status-modal" hidden>
+
+        <div class="modal-card">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Atualizar situação</h2>
+                    <p>Atualize o andamento da solicitação.</p>
+                </div>
+
+                <button type="button" class="close-modal" id="close-status-modal">
+                    &times;
+                </button>
+            </div>
+
+            <form id="status-form">
+
+                <input type="hidden" id="status-demand-id">
+
+                <div class="form-group">
+                    <label for="status-select">Nova situação</label>
+
+                    <select id="status-select" required>
+                        <option value="">Selecione a situação</option>
+                        <option value="Aberta">Aberta</option>
+                        <option value="Em análise">Em análise</option>
+                        <option value="Em andamento">Em andamento</option>
+                        <option value="Concluída">Concluída</option>
+                        <option value="Recusada">Recusada</option>
+                    </select>
+                </div>
+
+                <!-- Justificativa obrigatória em caso de recusa -->
+                <div class="form-group" id="rejection-group" hidden>
+                    <label for="rejection-justification">
+                        Justificativa da recusa
+                    </label>
+
+                    <textarea
+                        id="rejection-justification"
+                        rows="3"
+                        placeholder="Informe o motivo da recusa..."
+                    ></textarea>
+                </div>
+
+                <!-- Observação opcional -->
+                <div class="form-group" id="status-observation-group">
+                    <label for="status-observation">
+                        Observação (opcional)
+                    </label>
+
+                    <textarea
+                        id="status-observation"
+                        rows="3"
+                        placeholder="Adicione alguma informação sobre a atualização..."
+                    ></textarea>
+                </div>
+
+                <div class="modal-actions">
+
+                    <button type="button" class="secondary-button" id="cancel-status">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="primary-button">
+                        Salvar alteração
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Modal de histórico -->
+    <div class="modal-overlay" id="history-modal" hidden>
+
+        <div class="modal-card">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Histórico da demanda</h2>
+                    <p>Consulte as alterações realizadas na solicitação.</p>
+                </div>
+
+                <button type="button" class="close-modal" id="close-history-modal">
+                    &times;
+                </button>
+            </div>
+
+            <div id="history-demand-title" class="history-demand-title"></div>
+
+            <div id="history-content" class="history-list">
+
+                <p class="empty-state">
+                    Nenhum registro de histórico disponível.
+                </p>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button" class="primary-button" id="finish-history">
+                    Fechar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

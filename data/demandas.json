@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "categoria": "Tecnologia da informação",
+    "local": "Laboratório de Informática 1",
+    "descricao": "Instalação de programas nos computadores do laboratório para utilização durante as aulas",
+    "urgencia": "Média",
+    "setorResponsavel": "Tecnologia da Informação",
+    "status": "Recusada",
+    "dataCriacao": "2026-12-20T22:04:21.083Z",
+    "dataAtualizacao": "2026-12-20T22:23:38.711Z",
+    "historico": [
+      {
+        "data": "2026-12-20T22:04:21.083Z",
+        "status": "Aberta",
+        "observacao": "Demanda cadastrada."
+      },
+      {
+        "data": "2026-12-20T22:21:26.860Z",
+        "statusAnterior": "Aberta",
+        "status": "Em análise",
+        "observacao": "Solicitação encaminhada para análise do setor de TI."
+      },
+      {
+        "data": "2026-12-20T22:23:38.711Z",
+        "statusAnterior": "Em análise",
+        "status": "Recusada",
+        "observacao": "Justificativa da recusa: A solicitação precisa passar por uma avaliação administrativa antes do atendimento."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "categoria": "Infraestrutura",
+    "local": "Sala de aula 02",
+    "descricao": "Verificação da iluminação da sala de aula.",
+    "urgencia": "Baixa",
+    "setorResponsavel": "Manutenção",
+    "status": "Concluída",
+    "dataCriacao": "2026-12-20T22:36:03.088Z",
+    "dataAtualizacao": "2026-12-20T22:36:52.243Z",
+    "historico": [
+      {
+        "data": "2026-12-20T22:36:03.088Z",
+        "status": "Aberta",
+        "observacao": "Demanda cadastrada."
+      },
+      {
+        "data": "2026-12-20T22:36:52.243Z",
+        "statusAnterior": "Aberta",
+        "status": "Concluída",
+        "observacao": "Verificação da iluminação realizada. Solicitação atendida pelo setor de manutenção."
+      }
+    ]
+  }
+]
